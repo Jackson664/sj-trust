@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="icon" type="image/png" href="https://payable-olive-hywdqt0s.edgeone.dev/file.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SJHosting</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050507;
+    --panel: #0e0e13;
+    --panel-hover: #14141b;
+    --border: #232330;
+    --border-bright: #3a2d5c;
+    --purple: #9333ea;
+    --purple-light: #b47cf5;
+    --purple-glow: #d8b4fe;
+    --text: #f4f4f8;
+    --muted: #86869c;
+    --muted-dim: #55556a;
+    --online: #34d399;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .display { font-family: 'Space Grotesk', sans-serif; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* AMBIENT BACKGROUND */
+.bg-fx {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 18% -5%, rgba(147,51,234,0.24), transparent 40%),
+        radial-gradient(circle at 88% 10%, rgba(147,51,234,0.14), transparent 35%),
+        linear-gradient(var(--bg), var(--bg));
+}
+
+.bg-fx::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(147,51,234,0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147,51,234,0.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 60% 45% at 50% 0%, black 40%, transparent 90%);
+}
+
+/* HEADER */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+.logo .mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, var(--purple), #5b21b6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 16px rgba(147,51,234,0.55);
+}
+
+.logo .mark svg { width: 14px; height: 14px; }
+
+.nav-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.nav-status .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--online);
+    box-shadow: 0 0 8px var(--online);
+    animation: pulse 1.8s infinite ease-in-out;
+}
+
+/* HERO */
+.hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 24px 30px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--purple-glow);
+    background: rgba(147,51,234,0.10);
+    border: 1px solid rgba(147,51,234,0.32);
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+}
+
+.hero h1 .accent {
+    background: linear-gradient(100deg, var(--purple-light), var(--purple-glow) 60%, #f0abfc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p.lead {
+    color: var(--muted);
+    font-size: 16.5px;
+    line-height: 1.7;
+    max-width: 440px;
+    margin: 0 0 30px;
+}
+
+.cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--purple), #6d28d9);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(147,51,234,0.35);
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(147,51,234,0.5); }
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-ghost:hover { border-color: var(--border-bright); background: rgba(147,51,234,0.06); }
+
+/* TERMINAL SIGNATURE WIDGET */
+.terminal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(147,51,234,0.06);
+}
+
+.terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 14px;
+    background: #0a0a0e;
+    border-bottom: 1px solid var(--border);
+}
+
+.terminal-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #35353f;
+}
+
+.terminal-bar .label {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted-dim);
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+}
+
+.terminal-body {
+    padding: 20px 20px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 2;
+    min-height: 210px;
+}
+
+.terminal-body .line { color: var(--muted); opacity: 0; animation: fadeIn 0.3s forwards; }
+.terminal-body .ok { color: var(--online); }
+.terminal-body .hl { color: var(--purple-glow); }
+.terminal-body .prompt { color: var(--purple-light); }
+
+.terminal-body .line:nth-child(1) { animation-delay: 0.2s; }
+.terminal-body .line:nth-child(2) { animation-delay: 0.9s; }
+.terminal-body .line:nth-child(3) { animation-delay: 1.6s; }
+.terminal-body .line:nth-child(4) { animation-delay: 2.3s; }
+.terminal-body .line:nth-child(5) { animation-delay: 3.0s; }
+.terminal-body .line:nth-child(6) { animation-delay: 3.7s; }
+
+.cursor {
+    display: inline-block;
+    width: 7px;
+    height: 13px;
+    background: var(--purple-light);
+    margin-left: 2px;
+    animation: blink 1s steps(1) infinite;
+    vertical-align: middle;
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* STATS STRIP */
+.stats {
+    max-width: 1100px;
+    margin: 46px auto 0;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.stats .stat {
+    text-align: center;
+    padding: 6px 10px;
+    border-left: 1px solid var(--border);
+}
+
+.stats .stat:first-child { border-left: none; }
+
+.stats .stat .num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.stats .stat .num .u { color: var(--purple-light); }
+
+.stats .stat .cap {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted-dim);
+    margin-top: 4px;
+}
+
+/* SECTION SHELL */
+.section-head {
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 90px 24px 8px;
+}
+
+.section-head .eyebrow { margin-bottom: 18px; }
+
+.section-head h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+}
+
+.section-head p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* SERVICE GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 42px auto 0;
+    padding: 0 24px;
+}
+
+.card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    height: 230px;
+    display: block;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.8) brightness(0.5);
+    transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(5,5,7,0.96) 0%, rgba(5,5,7,0.4) 55%, transparent 100%);
+}
+
+.ping {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--online);
+    background: rgba(5,5,7,0.6);
+    border: 1px solid rgba(52,211,153,0.35);
+    padding: 5px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+}
+
+.ping::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--online);
+    box-shadow: 0 0 6px var(--online);
+    animation: pulse 1.8s infinite ease-in-out;
+}
+
+.card .label {
+    position: absolute;
+    bottom: 18px;
+    left: 20px;
+    right: 20px;
+    z-index: 2;
+}
+
+.card .label .name {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+.card .label .sub {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(147,51,234,0.5);
+    box-shadow: 0 18px 44px rgba(147,51,234,0.25);
+}
+
+.card:hover img {
+    transform: scale(1.08);
+    filter: saturate(0.95) brightness(0.6);
+}
+
+/* WHY */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 42px auto 100px;
+    padding: 0 24px;
+}
+
+.why-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 26px 24px;
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: rgba(147,51,234,0.12);
+    border: 1px solid rgba(147,51,234,0.32);
+    color: var(--purple-light);
+    margin-bottom: 18px;
+}
+
+.icon svg { width: 19px; height: 19px; }
+
+.why-card h3 {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.why-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 0;
+}
+
+.why-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(147,51,234,0.45);
+    background: var(--panel-hover);
+}
+
+/* FOOTER */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+footer .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--online);
+    box-shadow: 0 0 8px var(--online);
+}
+
+/* RESPONSIVE */
+@media(max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
+    .stats .stat:nth-child(3) { border-left: none; }
+}
+
+@media(max-width: 600px) {
+    .grid, .why-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 34px; }
+    .topbar { padding-top: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal-body .line { animation: none; opacity: 1; }
+    .cursor, .nav-status .dot, .ping::before { animation: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-fx"></div>
+
+<header class="topbar">
+    <div class="logo">
+        <span class="mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h9"/></svg>
+        </span>
+        SJHosting
+    </div>
+    <div class="nav-status"><span class="dot"></span> todos os sistemas operacionais</div>
+</header>
+
+<section class="hero">
+    <div>
+        <span class="eyebrow">// hospedagem de servidores de jogos</span>
+        <h1>Seu servidor no ar<br>em <span class="accent">menos de 60s</span></h1>
+        <p class="lead">Minecraft, Hytale, Discord ou o seu próprio jogo — hardware dedicado, baixa latência e painel simples o bastante para ligar e jogar.</p>
+        <div class="cta-row">
+            <a href="planos.html" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                Ver planos
+            </a>
+            <a href="#servicos" class="btn btn-ghost">Explorar serviços</a>
+        </div>
+    </div>
+
+    <div class="terminal">
+        <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <span class="label mono">deploy.sh</span>
+        </div>
+        <div class="terminal-body">
+            <div class="line"><span class="prompt">$</span> sjhosting deploy --game minecraft</div>
+            <div class="line">alocando <span class="hl">4 vCPU</span> · <span class="hl">8GB RAM</span> nvme</div>
+            <div class="line">região: <span class="hl">São Paulo, BR</span></div>
+            <div class="line">configurando firewall + anti-ddos</div>
+            <div class="line"><span class="ok">✓</span> servidor pronto — ping <span class="hl">12ms</span></div>
+            <div class="line"><span class="prompt">$</span> <span class="cursor"></span></div>
+        </div>
+    </div>
+</section>
+
+<div class="stats">
+    <div class="stat">
+        <div class="num">99.9<span class="u">%</span></div>
+        <div class="cap">uptime</div>
+    </div>
+    <div class="stat">
+        <div class="num">12<span class="u">ms</span></div>
+        <div class="cap">ping médio BR</div>
+    </div>
+    <div class="stat">
+        <div class="num">500<span class="u">+</span></div>
+        <div class="cap">servidores ativos</div>
+    </div>
+    <div class="stat">
+        <div class="num">24<span class="u">/7</span></div>
+        <div class="cap">suporte</div>
+    </div>
+</div>
+
+<div id="servicos" class="section-head">
+    <span class="eyebrow">// escolha o serviço</span>
+    <h2>O que você quer hospedar hoje?</h2>
+    <p>Quatro caminhos, um único painel de controle.</p>
+</div>
+
+<div class="grid">
+
+    <a href="planos.html" class="card">
+        <span class="ping">● online</span>
+        <img src="https://preview.redd.it/the-official-minecraft-youtube-banner-full-image-v0-s2c0viilldj41.png?width=640&crop=smart&auto=webp&s=7a930aa1efdaebf5a81ce929059ff0776163a7b2" alt="Minecraft">
+        <span class="label">
+            <span class="name">Minecraft</span>
+            <span class="sub">Com servidores, nvme dedicados</span>
+        </span>
+    </a>
+
+    <a href="Hytale.html" class="card">
+        <span class="ping">● online</span>
+        <img src="https://gaming-cdn.com/images/news/articles/16157/cover/hytale-ja-esta-de-volta-com-gameplay-cover691db44e92d58.jpg" alt="Hytale">
+        <span class="label">
+            <span class="name">Hytale</span>
+            <span class="sub">reserve o seu antes </span>
+        </span>
+    </a>
+
+    <a href="https://discord.gg/DAtJccU3Ph" class="card">
+        <span class="ping">● online</span>
+        <img src="https://www.gamevicio.com/wp-content/uploads/2025/10/discord-logo_jpg_1280x720_q85-1.jpg" alt="Discord">
+        <span class="label">
+            <span class="name">Discord</span>
+            <span class="sub">bots, música e comunidade sem quedas</span>
+        </span>
+    </a>
+
+    <a href="jogos-sjhosting.html" class="card">
+        <span class="ping">● online</span>
+        <img src="https://otempo.scene7.com/is/image/sempreeditora/tecnologia%20e%20games-os-jogos-mais-vendidos-de-todos-os-tempos-e-o-que-os-tornaram-sucessos-1739840818?qlt=90&ts=1739840914511&dpr=off" alt="Jogos digitais">
+        <span class="label">
+            <span class="name">Jogos digitais</span>
+            <span class="sub">hospede o seu próprio projeto</span>
+        </span>
+    </a>
+
+</div>
+
+<div class="section-head">
+    <span class="eyebrow">// infraestrutura</span>
+    <h2>Por que nos escolher</h2>
+    <p>Feito pra quem não quer pensar em servidor.</p>
+</div>
+
+<div class="why-grid">
+
+    <div class="why-card">
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        </div>
+        <h3>Rápido como um raio</h3>
+        <p>Discos NVMe e rede otimizada para tempos de carregamento praticamente instantâneos.</p>
+    </div>
+
+    <div class="why-card">
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg>
+        </div>
+        <h3>Seguro por padrão</h3>
+        <p>SSL e proteção anti-DDoS ativados automaticamente em todo servidor, sem custo extra.</p>
+    </div>
+
+    <div class="why-card">
+        <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.5-2 5-2 5s3.5-.5 5-2m8.5-13c1 1 1 3.5-1 5.5l-6 6-4-4 6-6c2-2 4.5-2 5.5-1Z"/><path d="M15 5c1.5-1.5 4-2 5-1s.5 3.5-1 5"/></svg>
+        </div>
+        <h3>Implantação em 1 clique</h3>
+        <p>Painel simples: escolha o plano, clique em implantar e o servidor sobe sozinho.</p>
+    </div>
+
+</div>
+
+<footer><span class="dot"></span> sjhosting — todos os sistemas operacionais</footer>
+
+</body>
+</html>
