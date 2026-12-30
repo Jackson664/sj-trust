@@ -21,4 +21,6 @@ Plataforma completa para criar e gerenciar sua loja online: cadastre produtos, p
 | Profissional | R$ 75/mês | até 50 |
 | Intermediário | R$ 100/mês | até 200 |
 ---
-💜 *SJ Trust — Sua experiência digital começa aqui*
+### 👨‍💻 Feito por Jackson Gabriel
+💻 Desenvolvedor Web · 🏢 [PrimeWeb](https://prime-webio.vercel.app) · 📸 [@primewebio](https://www.instagram.com/primewebio/)
+⭐ Gostou do projeto? Deixe uma estrela!
